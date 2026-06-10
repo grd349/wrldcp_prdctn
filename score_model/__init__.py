@@ -12,7 +12,7 @@ from score_model.model import (
     predict_all_fixtures,
     predict_fixture,
 )
-from score_model.poisson import scoreline_probabilities, top_scorelines
+from score_model.poisson import scoreline_probabilities, select_scoreline, top_scorelines
 
 __all__ = [
     "combined_goal_diff",
@@ -26,5 +26,6 @@ __all__ = [
     "predict_all_fixtures",
     "predict_fixture",
     "scoreline_probabilities",
+    "select_scoreline",
     "top_scorelines",
 ]

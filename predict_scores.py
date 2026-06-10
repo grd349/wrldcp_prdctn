@@ -6,6 +6,10 @@ import argparse
 
 from score_model.data import load_fixtures, load_rankings, load_recent_results
 from score_model.model import predict_all_fixtures
+from score_model.poisson import (
+    DEFAULT_CALIBRATION_PROBABILITY_FLOOR,
+    DEFAULT_SCORE_SELECTION,
+)
 
 
 def parse_args() -> argparse.Namespace:
@@ -30,6 +34,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--min-lambda", type=float, default=0.2)
     parser.add_argument("--max-lambda", type=float, default=4.0)
     parser.add_argument("--max-goals", type=int, default=6)
+    parser.add_argument(
+        "--score-selection",
+        choices=["calibrated", "modal"],
+        default=DEFAULT_SCORE_SELECTION,
+        help="How to choose the recommended exact score from the Poisson grid.",
+    )
+    parser.add_argument(
+        "--calibration-probability-floor",
+        type=float,
+        default=DEFAULT_CALIBRATION_PROBABILITY_FLOOR,
+        help="For calibrated selection, only consider scores at least this fraction of the modal score probability.",
+    )
     return parser.parse_args()
 
 
@@ -51,6 +67,8 @@ def main() -> None:
         min_lambda=args.min_lambda,
         max_lambda=args.max_lambda,
         max_goals=args.max_goals,
+        score_selection=args.score_selection,
+        calibration_probability_floor=args.calibration_probability_floor,
     )
     predictions.to_csv(args.output, index=False)
 

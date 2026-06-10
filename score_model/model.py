@@ -7,7 +7,12 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from score_model.poisson import top_scorelines
+from score_model.poisson import (
+    DEFAULT_CALIBRATION_PROBABILITY_FLOOR,
+    DEFAULT_SCORE_SELECTION,
+    select_scoreline,
+    top_scorelines,
+)
 
 
 RECENCY_WEIGHTS = np.array([1.0, 0.8, 0.6, 0.4, 0.2])
@@ -242,6 +247,8 @@ def predict_fixture(
     min_lambda: float = 0.2,
     max_lambda: float = 4.0,
     max_goals: int = 6,
+    score_selection: str = DEFAULT_SCORE_SELECTION,
+    calibration_probability_floor: float = DEFAULT_CALIBRATION_PROBABILITY_FLOOR,
 ) -> dict[str, object]:
     """Predict one fixture and return a flat row suitable for CSV output."""
 
@@ -279,7 +286,13 @@ def predict_fixture(
         max_lambda=max_lambda,
     )
     top_three = top_scorelines(lambda_a, lambda_b, max_goals=max_goals, n=3)
-    best = top_three[0]
+    best = select_scoreline(
+        lambda_a,
+        lambda_b,
+        max_goals=max_goals,
+        mode=score_selection,
+        probability_floor=calibration_probability_floor,
+    )
 
     output: dict[str, object] = {
         "date": fixture["date"],
@@ -314,6 +327,8 @@ def predict_all_fixtures(
     min_lambda: float = 0.2,
     max_lambda: float = 4.0,
     max_goals: int = 6,
+    score_selection: str = DEFAULT_SCORE_SELECTION,
+    calibration_probability_floor: float = DEFAULT_CALIBRATION_PROBABILITY_FLOOR,
 ) -> pd.DataFrame:
     """Predict all fixtures and return a DataFrame ready to write to CSV."""
 
@@ -339,6 +354,8 @@ def predict_all_fixtures(
             min_lambda=min_lambda,
             max_lambda=max_lambda,
             max_goals=max_goals,
+            score_selection=score_selection,
+            calibration_probability_floor=calibration_probability_floor,
         )
         for _, fixture in fixtures.iterrows()
     ]

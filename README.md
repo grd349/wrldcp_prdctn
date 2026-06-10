@@ -136,6 +136,8 @@ P(A=i, B=j) = Poisson(i | lambda_a) * Poisson(j | lambda_b)
 
 It evaluates scorelines from `0` to `max_goals` for both teams. The default `max_goals` is `6`.
 
+By default, the recommended score uses calibrated selection rather than always taking the single modal scoreline. It considers scorelines whose probability is at least `55%` of the modal scoreline probability, then prefers a total-goals count near the ceiling of `lambda_a + lambda_b`. This keeps the selected predictions closer to the model's expected total goals while still choosing plausible exact scores. Use `--score-selection modal` to return to pure modal score picking.
+
 ## Installation
 
 ```bash
@@ -168,7 +170,9 @@ python predict_scores.py \
   --host-goal-bonus 0.15 \
   --min-lambda 0.2 \
   --max-lambda 4.0 \
-  --max-goals 6
+  --max-goals 6 \
+  --score-selection calibrated \
+  --calibration-probability-floor 0.55
 ```
 
 ## Output
@@ -195,3 +199,13 @@ The output CSV includes:
 ```bash
 pytest
 ```
+
+## Summarize Predictions
+
+After generating `predictions.csv`, summarize the statistical properties of the predicted scorelines:
+
+```bash
+python summarize_predictions.py --predictions predictions.csv
+```
+
+The summary reports match count, draw count, winner/loser goal means and standard deviations, absolute goal-difference mean and standard deviation, and mean total goals. Draws contribute equal winner and loser goals with a goal difference of zero.
