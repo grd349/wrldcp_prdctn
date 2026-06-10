@@ -1,3 +1,73 @@
 date,team_a,team_b,neutral
 2026-06-11,Mexico,South Africa,False
-2026-06-12,England,USA,True
+2026-06-11,Korea Republic,Czechia,True
+2026-06-18,Czechia,South Africa,True
+2026-06-18,Mexico,Korea Republic,False
+2026-06-24,Czechia,Mexico,False
+2026-06-24,South Africa,Korea Republic,True
+2026-06-12,Canada,Bosnia and Herzegovina,False
+2026-06-13,Qatar,Switzerland,True
+2026-06-18,Switzerland,Bosnia and Herzegovina,True
+2026-06-18,Canada,Qatar,False
+2026-06-24,Switzerland,Canada,False
+2026-06-24,Bosnia and Herzegovina,Qatar,True
+2026-06-13,Brazil,Morocco,True
+2026-06-13,Haiti,Scotland,True
+2026-06-19,Scotland,Morocco,True
+2026-06-19,Brazil,Haiti,True
+2026-06-24,Scotland,Brazil,True
+2026-06-24,Morocco,Haiti,True
+2026-06-12,USA,Paraguay,False
+2026-06-13,Australia,Türkiye,True
+2026-06-19,USA,Australia,False
+2026-06-19,Türkiye,Paraguay,True
+2026-06-25,Türkiye,USA,False
+2026-06-25,Paraguay,Australia,True
+2026-06-14,Germany,Curaçao,True
+2026-06-14,Côte d'Ivoire,Ecuador,True
+2026-06-20,Germany,Côte d'Ivoire,True
+2026-06-20,Ecuador,Curaçao,True
+2026-06-25,Curaçao,Côte d'Ivoire,True
+2026-06-25,Ecuador,Germany,True
+2026-06-14,Netherlands,Japan,True
+2026-06-14,Sweden,Tunisia,True
+2026-06-20,Netherlands,Sweden,True
+2026-06-20,Tunisia,Japan,True
+2026-06-25,Japan,Sweden,True
+2026-06-25,Tunisia,Netherlands,True
+2026-06-15,Belgium,Egypt,True
+2026-06-15,IR Iran,New Zealand,True
+2026-06-21,Belgium,IR Iran,True
+2026-06-21,New Zealand,Egypt,True
+2026-06-26,Egypt,IR Iran,True
+2026-06-26,New Zealand,Belgium,True
+2026-06-15,Spain,Cabo Verde,True
+2026-06-15,Saudi Arabia,Uruguay,True
+2026-06-21,Spain,Saudi Arabia,True
+2026-06-21,Uruguay,Cabo Verde,True
+2026-06-26,Cabo Verde,Saudi Arabia,True
+2026-06-26,Uruguay,Spain,True
+2026-06-16,France,Senegal,True
+2026-06-16,Iraq,Norway,True
+2026-06-22,France,Iraq,True
+2026-06-22,Norway,Senegal,True
+2026-06-26,Norway,France,True
+2026-06-26,Senegal,Iraq,True
+2026-06-16,Argentina,Algeria,True
+2026-06-16,Austria,Jordan,True
+2026-06-22,Argentina,Austria,True
+2026-06-22,Jordan,Algeria,True
+2026-06-27,Algeria,Austria,True
+2026-06-27,Jordan,Argentina,True
+2026-06-17,Portugal,Congo DR,True
+2026-06-17,Uzbekistan,Colombia,True
+2026-06-23,Portugal,Uzbekistan,True
+2026-06-23,Colombia,Congo DR,True
+2026-06-27,Colombia,Portugal,True
+2026-06-27,Congo DR,Uzbekistan,True
+2026-06-17,England,Croatia,True
+2026-06-17,Ghana,Panama,True
+2026-06-23,England,Ghana,True
+2026-06-23,Panama,Croatia,True
+2026-06-27,Panama,England,True
+2026-06-27,Croatia,Ghana,True

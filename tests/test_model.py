@@ -1,6 +1,7 @@
 import pandas as pd
 import pytest
 
+from score_model.data import load_rankings
 from score_model.model import (
     RecentForm,
     combined_goal_diff,
@@ -63,6 +64,12 @@ def test_missing_fifa_ranking_raises_clear_error():
 
     with pytest.raises(ValueError, match="Missing FIFA ranking points for team: B"):
         get_fifa_points(rankings, "B")
+
+
+def test_example_rankings_include_expected_england_points():
+    rankings = load_rankings("example_data/fifa_rankings.csv")
+
+    assert get_fifa_points(rankings, "England") == pytest.approx(1827.05)
 
 
 def test_combined_goal_diff_uses_specified_recent_form_formula():
