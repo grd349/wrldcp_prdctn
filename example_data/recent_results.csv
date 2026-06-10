@@ -1,0 +1,7 @@
+date,team_a,team_b,goals_a,goals_b,neutral
+2025-11-18,England,Italy,2,1,True
+2025-11-18,France,Germany,1,1,False
+2025-10-14,USA,Mexico,1,2,True
+2025-10-12,South Africa,USA,0,1,True
+2025-09-10,Mexico,Argentina,1,3,True
+2025-09-09,Germany,England,1,2,False
