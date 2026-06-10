@@ -76,7 +76,7 @@ rating_diff = fifa_points_a - fifa_points_b
 fifa_goal_diff = k_fifa * rating_diff / 100
 ```
 
-The default `k_fifa` is `0.15`, so a 100 point FIFA advantage gives a `+0.15` expected goal difference.
+The default `k_fifa` is `0.4`, so a 100 point FIFA advantage gives a `+0.4` expected goal difference.
 
 ### Expected Goals
 
@@ -164,7 +164,7 @@ python predict_scores.py \
   --rankings example_data/fifa_rankings.csv \
   --recent-results example_data/recent_results.csv \
   --output predictions.csv \
-  --k-fifa 0.15 \
+  --k-fifa 0.4 \
   --total-goals 2.4 \
   --form-weight 0.1 \
   --host-goal-bonus 0.15 \

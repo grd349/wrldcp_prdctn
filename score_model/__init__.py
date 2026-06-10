@@ -1,6 +1,7 @@
 """Simple World Cup score prediction model."""
 
 from score_model.model import (
+    DEFAULT_K_FIFA,
     apply_host_goal_bonus,
     combined_goal_diff,
     compute_all_recent_forms,
@@ -15,6 +16,7 @@ from score_model.model import (
 from score_model.poisson import scoreline_probabilities, select_scoreline, top_scorelines
 
 __all__ = [
+    "DEFAULT_K_FIFA",
     "combined_goal_diff",
     "apply_host_goal_bonus",
     "compute_all_recent_forms",

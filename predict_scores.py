@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 
 from score_model.data import load_fixtures, load_rankings, load_recent_results
-from score_model.model import predict_all_fixtures
+from score_model.model import DEFAULT_K_FIFA, predict_all_fixtures
 from score_model.poisson import (
     DEFAULT_CALIBRATION_PROBABILITY_FLOOR,
     DEFAULT_SCORE_SELECTION,
@@ -22,7 +22,7 @@ def parse_args() -> argparse.Namespace:
         "--recent-results", required=True, help="Path to recent international results CSV."
     )
     parser.add_argument("--output", required=True, help="Path to write predictions CSV.")
-    parser.add_argument("--k-fifa", type=float, default=0.15)
+    parser.add_argument("--k-fifa", type=float, default=DEFAULT_K_FIFA)
     parser.add_argument("--total-goals", type=float, default=2.4)
     parser.add_argument("--form-weight", type=float, default=0.1)
     parser.add_argument(

@@ -17,6 +17,7 @@ from score_model.poisson import (
 
 RECENCY_WEIGHTS = np.array([1.0, 0.8, 0.6, 0.4, 0.2])
 HOST_TEAMS = frozenset({"Canada", "Mexico", "USA"})
+DEFAULT_K_FIFA = 0.4
 DEFAULT_FORM_WEIGHT = 0.1
 DEFAULT_HOST_GOAL_BONUS = 0.15
 
@@ -38,7 +39,9 @@ def get_fifa_points(rankings: pd.DataFrame, team: str) -> float:
     return float(matches.iloc[0])
 
 
-def fifa_goal_diff(points_a: float, points_b: float, k_fifa: float = 0.15) -> float:
+def fifa_goal_diff(
+    points_a: float, points_b: float, k_fifa: float = DEFAULT_K_FIFA
+) -> float:
     """Convert FIFA point difference into expected goal difference for team A."""
 
     return k_fifa * (points_a - points_b) / 100.0
@@ -87,7 +90,7 @@ def expected_goals_for_match(
     team_a: str,
     team_b: str,
     rankings: pd.DataFrame,
-    k_fifa: float = 0.15,
+    k_fifa: float = DEFAULT_K_FIFA,
     total_goals: float = 2.4,
     min_lambda: float = 0.2,
     max_lambda: float = 4.0,
@@ -147,7 +150,7 @@ def compute_team_recent_form(
     team: str,
     recent_results: pd.DataFrame,
     rankings: pd.DataFrame,
-    k_fifa: float = 0.15,
+    k_fifa: float = DEFAULT_K_FIFA,
     total_goals: float = 2.4,
     min_lambda: float = 0.2,
     max_lambda: float = 4.0,
@@ -189,7 +192,7 @@ def compute_all_recent_forms(
     teams: list[str] | set[str],
     recent_results: pd.DataFrame,
     rankings: pd.DataFrame,
-    k_fifa: float = 0.15,
+    k_fifa: float = DEFAULT_K_FIFA,
     total_goals: float = 2.4,
     min_lambda: float = 0.2,
     max_lambda: float = 4.0,
@@ -240,7 +243,7 @@ def predict_fixture(
     fixture: pd.Series | dict,
     rankings: pd.DataFrame,
     recent_forms: dict[str, RecentForm],
-    k_fifa: float = 0.15,
+    k_fifa: float = DEFAULT_K_FIFA,
     total_goals: float = 2.4,
     form_weight: float = DEFAULT_FORM_WEIGHT,
     host_goal_bonus: float = DEFAULT_HOST_GOAL_BONUS,
@@ -320,7 +323,7 @@ def predict_all_fixtures(
     fixtures: pd.DataFrame,
     rankings: pd.DataFrame,
     recent_results: pd.DataFrame,
-    k_fifa: float = 0.15,
+    k_fifa: float = DEFAULT_K_FIFA,
     total_goals: float = 2.4,
     form_weight: float = DEFAULT_FORM_WEIGHT,
     host_goal_bonus: float = DEFAULT_HOST_GOAL_BONUS,
