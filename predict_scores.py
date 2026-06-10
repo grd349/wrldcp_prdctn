@@ -20,7 +20,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output", required=True, help="Path to write predictions CSV.")
     parser.add_argument("--k-fifa", type=float, default=0.15)
     parser.add_argument("--total-goals", type=float, default=2.4)
-    parser.add_argument("--form-weight", type=float, default=0.3)
+    parser.add_argument("--form-weight", type=float, default=0.1)
+    parser.add_argument(
+        "--host-goal-bonus",
+        type=float,
+        default=0.15,
+        help="Expected-goals bonus for non-neutral Canada, Mexico, or USA fixtures.",
+    )
     parser.add_argument("--min-lambda", type=float, default=0.2)
     parser.add_argument("--max-lambda", type=float, default=4.0)
     parser.add_argument("--max-goals", type=int, default=6)
@@ -41,6 +47,7 @@ def main() -> None:
         k_fifa=args.k_fifa,
         total_goals=args.total_goals,
         form_weight=args.form_weight,
+        host_goal_bonus=args.host_goal_bonus,
         min_lambda=args.min_lambda,
         max_lambda=args.max_lambda,
         max_goals=args.max_goals,

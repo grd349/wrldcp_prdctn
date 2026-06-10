@@ -3,7 +3,9 @@ import pytest
 
 from score_model.data import load_rankings
 from score_model.model import (
+    DEFAULT_FORM_WEIGHT,
     RecentForm,
+    apply_host_goal_bonus,
     combined_goal_diff,
     compute_team_recent_form,
     fifa_goal_diff,
@@ -20,6 +22,34 @@ def test_fifa_goal_diff_sign_and_scale():
 def test_lambda_clipping():
     assert lambdas_from_goal_diff(20, total_goals=2.4) == (4.0, 0.2)
     assert lambdas_from_goal_diff(-20, total_goals=2.4) == (0.2, 4.0)
+
+
+def test_host_goal_bonus_applies_to_non_neutral_host_fixture():
+    lambda_a, lambda_b = apply_host_goal_bonus(
+        1.2,
+        1.2,
+        "Mexico",
+        "South Africa",
+        neutral=False,
+        host_goal_bonus=0.15,
+    )
+
+    assert lambda_a == pytest.approx(1.35)
+    assert lambda_b == pytest.approx(1.2)
+
+
+def test_host_goal_bonus_does_not_apply_to_neutral_fixture():
+    lambda_a, lambda_b = apply_host_goal_bonus(
+        1.2,
+        1.2,
+        "USA",
+        "England",
+        neutral=True,
+        host_goal_bonus=0.15,
+    )
+
+    assert lambda_a == pytest.approx(1.2)
+    assert lambda_b == pytest.approx(1.2)
 
 
 def test_recent_form_residual_calculation_toy_example():
@@ -80,3 +110,7 @@ def test_combined_goal_diff_uses_specified_recent_form_formula():
 
     assert form_component == pytest.approx(0.5 - 0.3 - (-0.1) + (-0.2))
     assert combined == pytest.approx(0.2 + 0.3 * form_component)
+
+
+def test_default_form_weight_is_conservative():
+    assert DEFAULT_FORM_WEIGHT == pytest.approx(0.1)

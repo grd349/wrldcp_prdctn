@@ -89,6 +89,8 @@ lambda_b = total_goals / 2 - goal_diff / 2
 
 Lambdas are clipped to sensible bounds. Defaults are `0.2` and `4.0`.
 
+For non-neutral fixtures involving a World Cup co-host, the model adds a small expected-goals bonus to the host team's lambda. The default `host_goal_bonus` is `0.15` for `Canada`, `Mexico`, and `USA`.
+
 ### Recent Form
 
 For each team, the last five matches are compared with FIFA-only expectations:
@@ -122,7 +124,7 @@ form_goal_diff =
 combined_goal_diff = fifa_goal_diff + form_weight * form_goal_diff
 ```
 
-The default `form_weight` is `0.3`.
+The default `form_weight` is `0.1`. This deliberately keeps recent form much weaker than the FIFA-points channel.
 
 ### Scoreline Probabilities
 
@@ -162,7 +164,8 @@ python predict_scores.py \
   --output predictions.csv \
   --k-fifa 0.15 \
   --total-goals 2.4 \
-  --form-weight 0.3 \
+  --form-weight 0.1 \
+  --host-goal-bonus 0.15 \
   --min-lambda 0.2 \
   --max-lambda 4.0 \
   --max-goals 6

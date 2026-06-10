@@ -11,6 +11,9 @@ from score_model.poisson import top_scorelines
 
 
 RECENCY_WEIGHTS = np.array([1.0, 0.8, 0.6, 0.4, 0.2])
+HOST_TEAMS = frozenset({"Canada", "Mexico", "USA"})
+DEFAULT_FORM_WEIGHT = 0.1
+DEFAULT_HOST_GOAL_BONUS = 0.15
 
 
 @dataclass(frozen=True)
@@ -46,6 +49,29 @@ def lambdas_from_goal_diff(
 
     lambda_a = total_goals / 2.0 + goal_diff / 2.0
     lambda_b = total_goals / 2.0 - goal_diff / 2.0
+    return (
+        float(np.clip(lambda_a, min_lambda, max_lambda)),
+        float(np.clip(lambda_b, min_lambda, max_lambda)),
+    )
+
+
+def apply_host_goal_bonus(
+    lambda_a: float,
+    lambda_b: float,
+    team_a: str,
+    team_b: str,
+    neutral: bool = True,
+    host_goal_bonus: float = DEFAULT_HOST_GOAL_BONUS,
+    min_lambda: float = 0.2,
+    max_lambda: float = 4.0,
+) -> tuple[float, float]:
+    """Add a small expected-goals bonus for non-neutral host-team fixtures."""
+
+    if not neutral:
+        if team_a in HOST_TEAMS:
+            lambda_a += host_goal_bonus
+        if team_b in HOST_TEAMS:
+            lambda_b += host_goal_bonus
     return (
         float(np.clip(lambda_a, min_lambda, max_lambda)),
         float(np.clip(lambda_b, min_lambda, max_lambda)),
@@ -183,7 +209,7 @@ def combined_goal_diff(
     fifa_goal_diff_component: float,
     form_a: RecentForm,
     form_b: RecentForm,
-    form_weight: float = 0.3,
+    form_weight: float = DEFAULT_FORM_WEIGHT,
 ) -> tuple[float, float]:
     """Combine FIFA goal difference and recent-form residuals."""
 
@@ -197,13 +223,22 @@ def combined_goal_diff(
     return float(form_goal_diff_component), float(combined)
 
 
+def _is_neutral(value: object) -> bool:
+    """Normalize CSV boolean-ish values for fixture neutral flags."""
+
+    if isinstance(value, str):
+        return value.strip().lower() in {"true", "1", "yes", "y"}
+    return bool(value)
+
+
 def predict_fixture(
     fixture: pd.Series | dict,
     rankings: pd.DataFrame,
     recent_forms: dict[str, RecentForm],
     k_fifa: float = 0.15,
     total_goals: float = 2.4,
-    form_weight: float = 0.3,
+    form_weight: float = DEFAULT_FORM_WEIGHT,
+    host_goal_bonus: float = DEFAULT_HOST_GOAL_BONUS,
     min_lambda: float = 0.2,
     max_lambda: float = 4.0,
     max_goals: int = 6,
@@ -230,6 +265,16 @@ def predict_fixture(
     lambda_a, lambda_b = lambdas_from_goal_diff(
         combined_component,
         total_goals=total_goals,
+        min_lambda=min_lambda,
+        max_lambda=max_lambda,
+    )
+    lambda_a, lambda_b = apply_host_goal_bonus(
+        lambda_a,
+        lambda_b,
+        team_a,
+        team_b,
+        neutral=_is_neutral(fixture.get("neutral", True)),
+        host_goal_bonus=host_goal_bonus,
         min_lambda=min_lambda,
         max_lambda=max_lambda,
     )
@@ -264,7 +309,8 @@ def predict_all_fixtures(
     recent_results: pd.DataFrame,
     k_fifa: float = 0.15,
     total_goals: float = 2.4,
-    form_weight: float = 0.3,
+    form_weight: float = DEFAULT_FORM_WEIGHT,
+    host_goal_bonus: float = DEFAULT_HOST_GOAL_BONUS,
     min_lambda: float = 0.2,
     max_lambda: float = 4.0,
     max_goals: int = 6,
@@ -289,6 +335,7 @@ def predict_all_fixtures(
             k_fifa=k_fifa,
             total_goals=total_goals,
             form_weight=form_weight,
+            host_goal_bonus=host_goal_bonus,
             min_lambda=min_lambda,
             max_lambda=max_lambda,
             max_goals=max_goals,
